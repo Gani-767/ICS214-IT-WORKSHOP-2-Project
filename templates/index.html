@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MindTrack 🎧</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(120deg, #89f7fe, #66a6ff);
+        text-align: center;
+        color: #333;
+        margin: 0;
+        padding: 0;
+      }
+      h1 {
+        margin-top: 40px;
+      }
+      textarea {
+        width: 80%;
+        height: 100px;
+        margin-top: 20px;
+        border-radius: 10px;
+        border: none;
+        padding: 10px;
+        font-size: 16px;
+      }
+      button {
+        margin-top: 15px;
+        padding: 10px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      #result {
+        margin-top: 25px;
+        background: white;
+        display: inline-block;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>MindTrack 🎧</h1>
+    <p>Type how you feel right now:</p>
+    <form id="moodForm">
+      <textarea name="text" id="text" placeholder="e.g., I feel a bit tired and lonely today..."></textarea>
+      <br>
+      <button type="submit">Analyze Mood</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+      const form = document.getElementById('moodForm');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const response = await fetch('/mood', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await response.json();
+        document.getElementById('result').innerHTML = `
+          <h2>Mood: ${data.mood.toUpperCase()}</h2>
+          <p><b>🎵 Song Suggestion:</b> ${data.song}</p>
+          <p><b>💬 Quote:</b> ${data.quote}</p>
+        `;
+      });
+    </script>
+  </body>
+</html>
